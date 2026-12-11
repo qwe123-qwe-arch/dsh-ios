@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-13
     timeout-minutes: 40
     env:
       IPA_NAME: "DSH V1.0.ipa"
@@ -72,3 +72,14 @@ jobs:
           gh release create "v1.0" "$IPA_NAME" \
             --title "DSH V1.0" \
             --notes "未签名 ipa，需用自签工具安装。"
+
+      - name: Dump failure log
+        if: failure()
+        run: |
+          git config user.name "ci"
+          git config user.email "ci@ci.local"
+          tail -n 400 build.log > ci-failure.log || true
+          git checkout -B ci-logs
+          git add -f ci-failure.log
+          git commit -m "ci failure log" || true
+          git push -f origin ci-logs || true

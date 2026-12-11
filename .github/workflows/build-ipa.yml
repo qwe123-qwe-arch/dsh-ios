@@ -16,8 +16,8 @@ jobs:
     runs-on: macos-13
     timeout-minutes: 40
     env:
-      IPA_NAME: "DSH V1.0.ipa"
-      SCHEME: NVMAX
+      IPA_NAME: "DSH Pocket V1.0.ipa"
+      SCHEME: DSHPocket
     steps:
       - uses: actions/checkout@v4
 
@@ -32,13 +32,13 @@ jobs:
       - name: Generate Xcode project
         run: |
           xcodegen generate
-          xcodebuild -list -project NVMAX.xcodeproj
+          xcodebuild -list -project DSHPocket.xcodeproj
 
       - name: Build (unsigned)
         run: |
           set -o pipefail
           xcodebuild \
-            -project NVMAX.xcodeproj \
+            -project DSHPocket.xcodeproj \
             -scheme "$SCHEME" \
             -configuration Release \
             -sdk iphoneos \
@@ -53,14 +53,14 @@ jobs:
         run: |
           rm -rf Payload
           mkdir -p Payload
-          cp -R "build/Build/Products/Release-iphoneos/NVMAX.app" Payload/
+          cp -R "build/Build/Products/Release-iphoneos/DSHPocket.app" Payload/
           zip -qry "$IPA_NAME" Payload
           ls -lh "$IPA_NAME"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dsh-ipa
+          name: dsh-pocket-ipa
           path: "*.ipa"
           retention-days: 14
 
@@ -70,7 +70,7 @@ jobs:
         run: |
           gh release delete "v1.0" --yes --cleanup-tag || true
           gh release create "v1.0" "$IPA_NAME" \
-            --title "DSH V1.0" \
+            --title "DSH Pocket V1.0" \
             --notes "未签名 ipa，需用自签工具安装。"
 
       - name: Dump failure log

@@ -1,6 +1,6 @@
-name: NVMAX
+name: DSHPocket
 options:
-  bundleIdPrefix: com.nvmax
+  bundleIdPrefix: com.dsh
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
@@ -12,15 +12,15 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     IPHONEOS_DEPLOYMENT_TARGET: "16.0"
 targets:
-  NVMAX:
+  DSHPocket:
     type: application
     platform: iOS
     sources:
       - path: Sources
     settings:
       base:
-        PRODUCT_NAME: NVMAX
-        PRODUCT_BUNDLE_IDENTIFIER: com.nvmax.dsh
+        PRODUCT_NAME: DSHPocket
+        PRODUCT_BUNDLE_IDENTIFIER: com.dsh.pocket
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
         CODE_SIGN_IDENTITY: ""
@@ -30,7 +30,7 @@ targets:
     info:
       path: Support/Info.plist
       properties:
-        CFBundleDisplayName: DSH
+        CFBundleDisplayName: DSH Pocket
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}

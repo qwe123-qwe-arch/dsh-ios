@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-IPA_NAME="DSH V1.0.ipa"
-SCHEME="NVMAX"
+IPA_NAME="DSH Pocket V1.0.ipa"
+SCHEME="DSHPocket"
 
 if ! command -v xcodebuild >/dev/null 2>&1; then
   echo "没找到 xcodebuild，请先装 Xcode（App Store 或 https://developer.apple.com/xcode/）"
@@ -23,7 +23,7 @@ fi
 xcodegen generate
 
 xcodebuild \
-  -project NVMAX.xcodeproj \
+  -project DSHPocket.xcodeproj \
   -scheme "$SCHEME" \
   -configuration Release \
   -sdk iphoneos \
@@ -36,7 +36,7 @@ xcodebuild \
 
 rm -rf Payload
 mkdir -p Payload
-cp -R "build/Build/Products/Release-iphoneos/NVMAX.app" Payload/
+cp -R "build/Build/Products/Release-iphoneos/DSHPocket.app" Payload/
 zip -qry "$IPA_NAME" Payload
 
 echo ""

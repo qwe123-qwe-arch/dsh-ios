@@ -1,34 +1,46 @@
-# DSH（iOS 文件管理内核）
+# DSH Pocket（iOS）
 
-一个纯 SwiftUI 的 iOS 文件管理 App，用 GitHub Actions 的 macOS runner 编译成**未签名 ipa**。
+把 DSH 最核心的那一层搬到 iPhone / iPad：**一个能真正读写本机文件的工作区 + 一个命令行界面**。不嵌 Node、Python，不做网页套壳，能编、能装、能立刻用。
 
-## 能干什么
+## 界面
 
-- 浏览、修改 App 自己的文件目录（系统「文件」App 里能看到：我的 iPhone → DSH）
-- 通过文件夹授权，访问「文件」App 里其它可见目录（iCloud Drive、其它 App 共享目录、外接盘）
-- 新建文件夹、新建文本、重命名、删除、复制副本、导出分享
-- 内置文本编辑器（UTF-8 / Latin-1 兼容保存）
-- 图片预览、按名称搜索、显示大小与修改时间
+三个标签页：
 
-## iOS 的硬限制
+- **文件**：浏览目录、新建文件夹/文本、重命名、删除、复制副本、导出分享、文本编辑保存、图片预览、按名称搜索、授权访问「文件」App 里其它目录
+- **控制台**：15 条本机命令，直接操作工作区
+- **关于**：能力与边界的说明
 
-非越狱 App 拿不到整机文件系统权限。这个 App 只能操作：
+## 控制台命令
 
-1. 自己的沙盒目录
+```
+pwd  ls [-l]  cd  cat  write  echo >  mkdir  touch  rm  cp  mv  find  tree  du  help
+```
+
+所有路径都被限制在工作区根目录内，`..` 越界会被拒绝。
+
+## 目录沙盒
+
+iOS 不允许第三方 App 访问整机文件系统。可操作范围：
+
+1. App 自己的目录（「文件」App → 我的 iPhone → DSH Pocket）
 2. 用户手动授权的文件夹（security-scoped bookmark）
-3. 通过系统分享面板导出的文件
 
-系统目录、其它 App 的私有目录一律碰不到，这是 iOS 平台规则，不是实现问题。
+系统目录和其他 App 的私有数据碰不到，这是平台规则。
 
 ## 构建
 
-推送到 `main` 自动跑 `.github/workflows/build-ipa.yml`：
+推送到 `main` 触发 `.github/workflows/build-ipa.yml`：装 XcodeGen → 生成工程 → `xcodebuild` 无签名 Release → 打包 `DSH Pocket V1.0.ipa` → 上传 artifact 并挂 Release `v1.0`。
 
-1. 装 XcodeGen → 生成 `NVMAX.xcodeproj`
-2. `xcodebuild` 以 `CODE_SIGNING_ALLOWED=NO` 编译 Release
-3. `Payload/NVMAX.app` 压缩成 `DSH V1.0.ipa`
-4. 上传 Actions artifact，并挂到 Release `v1.0`
+本地编（需要 macOS + Xcode）：
+
+```bash
+./build-ipa.sh
+```
 
 ## 安装
 
-ipa 未签名，需要自签工具（Sideloadly / ESign / AltStore / TrollStore 等）重签后安装。
+ipa 未签名，用 Sideloadly / ESign / AltStore 自签后安装。
+
+## 和完整版 DSH 的差别
+
+完整版 DSH 跑在手机里需要内嵌 Node 24、Python 3.15、libgit2、FFmpeg，重写全部界面（参考 [fish-pocket](https://github.com/imsai-sh/fish-pocket)），那是另一个量级的工程。这一版只做文件层和控制台。

@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: macos-15
     timeout-minutes: 40
     env:
       IPA_NAME: "DSH Pocket V1.0.ipa"

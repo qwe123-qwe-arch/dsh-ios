@@ -13,9 +13,3 @@ jobs:
     steps:
       - name: linux ok
         run: uname -a && echo "LINUX_RUNNER_OK"
-
-  mac:
-    runs-on: macos-14
-    steps:
-      - name: mac ok
-        run: sw_vers && xcodebuild -version

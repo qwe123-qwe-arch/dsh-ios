@@ -3,6 +3,9 @@ import SwiftUI
 struct RootView: View {
     var body: some View {
         TabView {
+            ChatView()
+                .tabItem { Label("对话", systemImage: "bubble.left.and.bubble.right") }
+
             BrowserView()
                 .tabItem { Label("文件", systemImage: "folder") }
 
@@ -24,7 +27,7 @@ struct AboutView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("DSH Pocket")
                             .font(.title3.bold())
-                        Text("把 DSH 最核心的那一层搬到手机：一个能真正读写本机文件的工作区，加一个命令行界面，agent 要做的文件操作这里都能落地。")
+                        Text("把 DSH 最核心的那一层搬到手机：一个能真正读写本机文件的工作区，加一个命令行界面，再加一个真能对话的模型入口。")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -32,6 +35,7 @@ struct AboutView: View {
                 }
 
                 Section("能做什么") {
+                    bullet("对话页接任意 OpenAI 兼容接口，流式输出，Key 存系统钥匙串")
                     bullet("浏览、新建、重命名、删除、复制、导出文件")
                     bullet("内置文本编辑器，改完直接保存")
                     bullet("图片预览，按名称搜索")
@@ -46,7 +50,7 @@ struct AboutView: View {
                 }
 
                 Section("关于引擎") {
-                    Text("完整版 DSH 要在手机里跑 Node、Python、git 和 FFmpeg（参考 fish-pocket 的做法），那是另一个量级的工程。这一版只保留文件层和控制台，能编、能装、能立刻用。")
+                    Text("对话走的是接口推理，模型不在本机跑。想彻底离线，得把 llama.cpp 和 1B–3B 的量化模型塞进包里，安装体积涨 1–2 GB，推理速度也慢一截。")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -55,7 +59,7 @@ struct AboutView: View {
                     HStack {
                         Text("版本号")
                         Spacer()
-                        Text("1.0").foregroundStyle(.secondary)
+                        Text("1.1").foregroundStyle(.secondary)
                     }
                     HStack {
                         Text("签名")

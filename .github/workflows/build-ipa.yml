@@ -16,7 +16,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 40
     env:
-      IPA_NAME: "DSH Pocket V1.0.ipa"
+      IPA_NAME: "DSH Pocket V1.1.ipa"
       SCHEME: DSHPocket
     steps:
       - uses: actions/checkout@v4
@@ -68,9 +68,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete "v1.0" --yes --cleanup-tag || true
-          gh release create "v1.0" "$IPA_NAME" \
-            --title "DSH Pocket V1.0" \
+          gh release delete "v1.1" --yes --cleanup-tag || true
+          gh release create "v1.1" "$IPA_NAME" \
+            --title "DSH Pocket V1.1" \
             --notes "未签名 ipa，需用自签工具安装。"
 
       - name: Dump failure log
